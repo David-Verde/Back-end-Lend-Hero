@@ -231,22 +231,19 @@ exports.rejectLoan = async (req, res) => {
 
     // Obtener información del prestatario
     const borrower = await User.findById(loan.borrower);
-
-    // Crear notificación para el prestatario
     await Notification.create({
       recipient: loan.borrower,
       sender: req.user.id,
-      type: 'LOAN_REJECTION',
-      content: `Tu solicitud de préstamo por $${loan.amount} ha sido rechazada`,
+      type: approve ? 'LOAN_APPROVAL' : 'LOAN_REJECTION',
+      content: approve ? `Tu solicitud de préstamo por $${loan.amount} ha sido aprobada` : `Tu solicitud de préstamo por $${loan.amount} ha sido rechazada`,
       relatedLoan: loan._id
     });
-
-    // Enviar notificación push si el prestatario tiene token FCM
+    
     if (borrower.fcmToken) {
       await sendNotification(
         borrower.fcmToken,
-        'Préstamo rechazado',
-        `Tu solicitud de préstamo por $${loan.amount} ha sido rechazada`
+        approve ? 'Préstamo Aprobado' : 'Préstamo Rechazado',
+        approve ? `Tu solicitud de préstamo por $${loan.amount} ha sido aprobada` : `Tu solicitud de préstamo por $${loan.amount} ha sido rechazada`
       );
     }
 

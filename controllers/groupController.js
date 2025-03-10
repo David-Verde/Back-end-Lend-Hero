@@ -99,7 +99,8 @@ exports.getMyGroups = async (req, res) => {
 };
 
 // @desc    Obtener grupo por ID
-// @route   GET /api/groups/:id
+// @route   GET /api/groups/:idvollama run deepseek-r1:671b
+
 // @access  Private
 exports.getGroupById = async (req, res) => {
   try {
