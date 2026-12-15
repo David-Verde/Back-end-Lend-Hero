@@ -1,73 +1,31 @@
-![](https://img.shields.io/badge/Microverse-blueviolet)
+# Lend Hero API
 
-# Project Name
+Express and MongoDB backend for users, lending groups, loans and notifications. The server loads routes from `routes/`, request handlers from `controllers/` and Mongoose models from `models/`.
 
-> Description the project.
+## Local setup
 
+Install Node.js, pnpm and MongoDB. Start a local MongoDB instance, then run from the repository root:
 
-## Built With
+```sh
+pnpm install --frozen-lockfile
+cp -n .env.example .env
+```
 
-- Major languages
-- Frameworks
-- Technologies used
+Keep any existing local configuration. If you previously checked out a tracked .env, back up your local settings privately before pulling the cleanup commit. Git may remove the tracked file during the update.
 
-## Live Demo (if available)
+Set a unique random development-only JWT_SECRET locally before starting. Do not use the example as-is. Never paste signing keys in issues or logs.
 
-[Live Demo Link](https://livedemo.com)
+| Setting | Purpose |
+| --- | --- |
+| NODE_ENV | Local runtime mode |
+| PORT | HTTP port for the API |
+| MONGO_URI | Local development database URI |
+| JWT_SECRET | Required private key material for signing and verifying tokens |
+| JWT_EXPIRE | Token lifetime, for example 1d |
+| FCM_SERVER_KEY | Supply privately only if using the notification integration |
 
+Run `pnpm dev` for local development or `pnpm start` for the Node entry point. There is no automated test script in package.json.
 
-## Getting Started
+## Configuration hygiene
 
-**This is an example of how you may give instructions on setting up your project locally.**
-**Modify this file to match your project, remove sections that don't apply. For example: delete the testing section if the currect project doesn't require testing.**
-
-
-To get a local copy up and running follow these simple example steps.
-
-### Prerequisites
-
-### Setup
-
-### Install
-
-### Usage
-
-### Run tests
-
-### Deployment
-
-
-
-## Authors
-
-👤 **Author1**
-
-- GitHub: [@githubhandle](https://github.com/githubhandle)
-- Twitter: [@twitterhandle](https://twitter.com/twitterhandle)
-- LinkedIn: [LinkedIn](https://linkedin.com/in/linkedinhandle)
-
-👤 **Author2**
-
-- GitHub: [@githubhandle](https://github.com/githubhandle)
-- Twitter: [@twitterhandle](https://twitter.com/twitterhandle)
-- LinkedIn: [LinkedIn](https://linkedin.com/in/linkedinhandle)
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-Feel free to check the [issues page](../../issues/).
-
-## Show your support
-
-Give a ⭐️ if you like this project!
-
-## Acknowledgments
-
-- Hat tip to anyone whose code was used
-- Inspiration
-- etc
-
-## 📝 License
-
-This project is [MIT](./MIT.md) licensed.
+Run `git check-ignore .env` and `git ls-files -- .env`. The first should print the path and the second should be empty. Commit only the sanitized template. Inject deployment values through your hosting provider. Removing a file from the latest revision does not erase earlier commits or revoke credentials. Replace any exposed signing key before relying on it and invalidate affected sessions.
